@@ -41,7 +41,7 @@
                             @forelse($event->tikets as $tiket)
                                 <div class="card card-side bg-gray-50 p-4 items-center border border-gray-100">
                                     <div class="flex-1">
-                                        <h4 class="font-bold text-lg capitalize">{{ $tiket->tipe }}</h4>
+                                        <h4 class="font-bold text-lg capitalize">{{ $tiket->ticketType->name ?? $tiket->tipe }}</h4>
                                         <p class="text-sm text-gray-500">Stok: <span
                                                 id="stock-{{ $tiket->id }}">{{ $tiket->stok }}</span></p>
                                     </div>
@@ -136,7 +136,7 @@
                         id: {{ $tiket->id }},
                         price: {{ $tiket->harga ?? 0 }},
                         stock: {{ $tiket->stok }},
-                        tipe: "{{ e($tiket->tipe) }}"
+                        tipe: "{{ e($tiket->ticketType->name ?? $tiket->tipe) }}"
                     },
                 @endforeach
             };

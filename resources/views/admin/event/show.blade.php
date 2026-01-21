@@ -111,7 +111,7 @@
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th class="w-1/3">tipe</th>
+                            <th class="w-1/3">Tipe Tiket</th>
                             <th>Harga</th>
                             <th>Stok</th>
                             <th>Aksi</th>
@@ -121,12 +121,12 @@
                         @forelse ($tickets as $index => $ticket)
                             <tr>
                                 <th>{{ $index + 1 }}</th>
-                                <td>{{ $ticket->tipe }}</td>
+                                <td>{{ $ticket->ticketType->name ?? $ticket->tipe }}</td>
                                 <td>{{ $ticket->harga }}</td>
                                 <td>{{ $ticket->stok }}</td>
                                 <td>
                                     <button class="btn btn-sm btn-primary mr-2" onclick="openEditModal(this)"
-                                        data-id="{{ $ticket->id }}" data-tipe="{{ $ticket->tipe }}"
+                                        data-id="{{ $ticket->id }}" data-ticket-type-id="{{ $ticket->ticket_type_id }}"
                                         data-harga="{{ $ticket->harga }}"
                                         data-stok="{{ $ticket->stok }}">Edit</button>
                                     <button class="btn btn-sm bg-red-500 text-white" onclick="openDeleteModal(this)"
@@ -153,10 +153,11 @@
                 <label class="label">
                     <span class="label-text font-semibold">Tipe Ticket</span>
                 </label>
-                <select name="tipe" class="select select-bordered w-full" required>
+                <select name="ticket_type_id" class="select select-bordered w-full" required>
                     <option value="" disabled selected>Pilih Tipe Ticket</option>
-                    <option value="reguler">Regular</option>
-                    <option value="premium">Premium</option>
+                    @foreach ($ticketTypes as $type)
+                        <option value="{{ $type->id }}">{{ $type->name }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="form-control mb-4">
@@ -190,10 +191,11 @@
                 <label class="label">
                     <span class="label-text font-semibold">Tipe Ticket</span>
                 </label>
-                <select name="tipe" id="edit_tipe" class="select select-bordered w-full" required>
+                <select name="ticket_type_id" id="edit_tipe" class="select select-bordered w-full" required>
                     <option value="" disabled selected>Pilih Tipe Ticket</option>
-                    <option value="reguler">Regular</option>
-                    <option value="premium">Premium</option>
+                    @foreach ($ticketTypes as $type)
+                        <option value="{{ $type->id }}">{{ $type->name }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="form-control mb-4">
@@ -259,13 +261,13 @@
 
         function openEditModal(button) {
             const id = button.dataset.id;
-            const tipe = button.dataset.tipe;
+            const ticketTypeId = button.dataset.ticketTypeId;
             const harga = button.dataset.harga;
             const stok = button.dataset.stok;
 
             const form = document.querySelector('#edit_ticket_modal form');
             document.getElementById("edit_ticket_id").value = id;
-            document.getElementById("edit_tipe").value = tipe;
+            document.getElementById("edit_tipe").value = ticketTypeId;
             document.getElementById("edit_harga").value = harga;
             document.getElementById("edit_stok").value = stok;
 

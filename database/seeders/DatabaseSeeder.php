@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CategorySeeder::class,
+            TicketTypeSeeder::class,
             UserSeeder::class,
             EventSeeder::class,
             TicketSeeder::class,
